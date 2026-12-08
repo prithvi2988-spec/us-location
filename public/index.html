@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Us">
+  <title>Us · Location</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="login" class="screen active">
+    <div class="login-card glass">
+      <div class="logo">📍</div>
+      <h1>Us</h1>
+      <p class="sub">Private location sharing for two</p>
+      <form id="loginForm" autocomplete="off">
+        <input id="code" type="password" placeholder="Private code" required>
+        <button class="btn primary" type="submit">Unlock</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="screen">
+    <header class="topbar">
+      <div>
+        <div class="muted small">Signed in as</div>
+        <div id="meName" class="title">—</div>
+      </div>
+      <div class="topbar-right">
+        <div class="status">
+          <span id="connDot" class="dot"></span>
+          <span id="connText">Connecting</span>
+        </div>
+        <button id="logoutBtn" class="btn icon" aria-label="Sign out" title="Sign out">⎋</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="map"></div>
+
+      <div class="panel glass partner-row">
+        <div class="avatar" id="partnerAvatar">?</div>
+        <div class="grow">
+          <div class="title" id="partnerName">Partner</div>
+          <div class="muted small" id="partnerStatus">Not sharing right now</div>
+        </div>
+        <button id="centerPartner" class="btn ghost small" type="button" disabled>Locate</button>
+      </div>
+
+      <div class="panel glass">
+        <div class="section-title">Share my location</div>
+
+        <div class="segmented" id="modeSeg">
+          <button type="button" data-mode="once" class="active">Send once</button>
+          <button type="button" data-mode="live">Live</button>
+        </div>
+
+        <div class="field">
+          <label for="duration">Visible to them for</label>
+          <select id="duration">
+            <option value="5">5 minutes</option>
+            <option value="15" selected>15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="120">2 hours</option>
+            <option value="custom">Custom…</option>
+          </select>
+        </div>
+
+        <div class="field hidden" id="customField">
+          <label for="customMinutes">Minutes (1 to 1440)</label>
+          <input id="customMinutes" type="number" inputmode="numeric" min="1" max="1440" value="45">
+        </div>
+
+        <div class="share-actions">
+          <button id="shareBtn" class="btn primary" type="button">Send my location</button>
+          <button id="stopBtn" class="btn danger hidden" type="button">Stop sharing</button>
+        </div>
+
+        <p id="shareInfo" class="muted small center"></p>
+      </div>
+    </main>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
